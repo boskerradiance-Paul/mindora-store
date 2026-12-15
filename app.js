@@ -73,4 +73,35 @@ document.querySelector("#newsletter-form")?.addEventListener("submit",async even
  }
  message.textContent="Thanks for your interest. Newsletter sign-up will activate when the store backend is connected.";
 });
+const accountForm=document.querySelector("#account-form");
+const accountMessage=document.querySelector("#account-message");
+const accountSession=document.querySelector("#account-session");
+const accountUser=document.querySelector("#account-user");
+const accountSignout=document.querySelector("#account-signout");
+let authClient=null;
+if(window.supabase?.createClient&&SUPABASE_URL&&SUPABASE_ANON_KEY){
+ authClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const showSession=session=>{
+  const user=session?.user;
+  if(accountForm)accountForm.hidden=!!user;
+  if(accountSession)accountSession.hidden=!user;
+  if(accountUser)accountUser.textContent=user?"Signed in as "+user.email:"";
+ };
+ authClient.auth.getSession().then(({data})=>showSession(data.session));
+ authClient.auth.onAuthStateChange((_event,session)=>showSession(session));
+}
+accountForm?.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const email=document.querySelector("#account-email").value.trim();
+ if(!authClient){accountMessage.textContent="Account sign-in is temporarily unavailable. Please try again later.";return}
+ accountMessage.textContent="Sending your secure sign-in link…";
+ const {error}=await authClient.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.origin}});
+ accountMessage.textContent=error?"Unable to send the link: "+error.message:"Check your inbox for your secure MINDORA sign-in link.";
+ if(!error)accountForm.reset();
+});
+accountSignout?.addEventListener("click",async()=>{
+ if(!authClient)return;
+ const {error}=await authClient.auth.signOut();
+ if(error)accountMessage.textContent="Sign-out failed. Please try again.";
+});
 loadProducts();
