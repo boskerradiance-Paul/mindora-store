@@ -11,11 +11,11 @@
 1. Open SQL Editor in project `uksywoxqjiynobeuyeqz` and run `supabase/production-schema.sql`.
 2. Create the admin user with email magic-link sign-in at `/admin.html`, then run the commented bootstrap INSERT with your exact admin email.
 3. In Authentication > URL Configuration, add your deployed Pages domain to Site URL and Redirect URLs.
-4. Keep `product-files` private. Upload digital files there and store each exact object path in products.file_path.
+4. Keep `product-files` private. Upload digital files there and store the object path relative to the bucket in products.file_path (for example, `ebooks/example.pdf`, not prefixed with `product-files/`).
 5. For admin file uploads, use the Supabase dashboard Storage UI until the authenticated upload screen is added.
 
 ## Paystack
-Set the secret key only in Cloudflare Pages environment secrets. Checkout is initiated by `POST /api/checkout` with `{productId,email,currency}`; verification is server-side at `POST /api/verify-payment`. Configure Paystack test mode first, then run successful, declined, mismatched amount/currency, duplicate-reference and retry tests before switching to live mode.
+Set the secret key only in Cloudflare Pages environment secrets. Checkout is initiated by `POST /api/checkout` with `{productId,email,currency}`; verification is server-side at `POST /api/verify-payment`. Configure the Paystack webhook URL as `https://YOUR-PAGES-DOMAIN/api/paystack-webhook`. Configure test mode first, then run successful, declined, mismatched amount/currency, duplicate-reference and retry tests before switching to live mode.
 
 ## Important launch checks
 - Add the exact Pages URL to Supabase Auth redirect allow-list.
