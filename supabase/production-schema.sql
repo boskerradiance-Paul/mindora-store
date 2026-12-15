@@ -8,6 +8,7 @@ create table if not exists public.products (
  created_at timestamptz not null default now(), updated_at timestamptz not null default now()
 );
 alter table public.products add column if not exists price_usd numeric(12,2);
+alter table public.products add column if not exists cover text;
 alter table public.products add column if not exists cover_url text;
 alter table public.products add column if not exists file_path text;
 alter table public.products add column if not exists featured boolean not null default false;
@@ -18,6 +19,11 @@ create table if not exists public.orders (
  currency text not null check(currency in ('NGN','USD')), amount_minor bigint not null check(amount_minor>0),
  paystack_transaction_id text, paid_at timestamptz, created_at timestamptz not null default now()
 );
+alter table public.orders add column if not exists product_id uuid references public.products(id);
+alter table public.orders add column if not exists amount_minor bigint;
+alter table public.orders add column if not exists paid_at timestamptz;
+alter table public.orders add column if not exists paystack_transaction_id text;
+
 create table if not exists public.newsletter_subscribers (
  id uuid primary key default gen_random_uuid(), email text not null unique,
  source text default 'website', subscribed_at timestamptz not null default now()
