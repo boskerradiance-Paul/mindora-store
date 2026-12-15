@@ -16,10 +16,11 @@ alter table public.products add column if not exists published boolean not null 
 create table if not exists public.orders (
  id uuid primary key default gen_random_uuid(), reference text not null unique,
  product_id uuid references public.products(id), email text not null, status text not null default 'pending' check(status in ('pending','paid','failed','refunded')),
- currency text not null check(currency in ('NGN','USD')), amount_minor bigint not null check(amount_minor>0),
+ currency text not null check(currency in ('NGN','USD')), amount numeric(12,2) not null default 0, amount_minor bigint not null check(amount_minor>0),
  paystack_transaction_id text, paid_at timestamptz, created_at timestamptz not null default now()
 );
 alter table public.orders add column if not exists product_id uuid references public.products(id);
+alter table public.orders add column if not exists amount numeric(12,2) not null default 0;
 alter table public.orders add column if not exists amount_minor bigint;
 alter table public.orders add column if not exists paid_at timestamptz;
 alter table public.orders add column if not exists paystack_transaction_id text;
