@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#155eef">
+  <meta name="description" content="Discover practical ebooks, learning resources, templates and digital tools to help you learn, grow and build.">
+  <meta property="og:title" content="MINDORA — Ideas that move you forward">
+  <meta property="og:description" content="A marketplace for knowledge, growth and practical digital resources.">
+  <meta property="og:type" content="website">
+  <title>MINDORA — Ideas that move you forward</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="announcement">Knowledge is an investment. Make your next move count.</div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="MINDORA home"><span class="brand-mark">M</span><span>MINDORA<span class="brand-dot">.</span></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#explore">Explore</a><a href="#categories">Categories</a><a href="#why-mindora">Why MINDORA</a>
+    </nav>
+    <div class="header-actions"><a class="login-link" href="#account">Sign in</a><a class="button button-small" href="#explore">Explore resources <span>↗</span></a></div>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT CHAPTER STARTS HERE</div>
+        <h1>Ideas that move<br>you <span>forward.</span></h1>
+        <p class="hero-intro">The right knowledge can change your direction. Find practical ebooks, learning resources and digital tools designed to help you think bigger, work smarter and grow with purpose.</p>
+        <div class="hero-actions"><a class="button" href="#explore">Explore the collection <span>→</span></a><a class="text-link" href="#categories">Browse categories <span>↗</span></a></div>
+        <div class="hero-proof"><div class="proof-avatars"><i>✦</i><i>✧</i><i>✦</i></div><span>Resources for curious minds and ambitious goals</span></div>
+      </div>
+      <div class="hero-art" aria-label="A curated collection of digital learning resources">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="float-card card-back"><span class="mini-label">THE GROWTH EDIT</span><div class="book-lines"></div><div class="book-title">Build a<br>better habit.</div><span class="book-foot">MINDORA PICKS · 01</span></div>
+        <div class="float-card card-front"><div class="card-top"><span>✳ MINDORA LIBRARY</span><span>01 / 04</span></div><div class="cover-shape"><span>LEARN<br>MORE.</span><b>↗</b></div><div class="card-caption"><strong>Make knowledge<br>your advantage.</strong><span>Ideas worth keeping.</span></div></div>
+        <div class="spark spark-a">✳</div><div class="spark spark-b">✦</div><div class="hero-note"><b>Curiosity</b><span>looks good on you.</span></div>
+      </div>
+    </section>
+    <section class="trust-strip"><span>LEARN WITH PURPOSE</span><i></i><span>GROW WITH CONFIDENCE</span><i></i><span>BUILD WHAT MATTERS</span></section>
+    <section class="section categories" id="categories">
+      <div class="section-heading"><div><div class="eyebrow">FIND YOUR DIRECTION</div><h2>Knowledge for every<br><span>kind of ambition.</span></h2></div><p>From a fresh idea to your next big move, explore resources made to turn learning into action.</p></div>
+      <div class="category-grid">
+        <a class="category-tile tile-blue" href="#explore" data-category="Ebooks"><span class="tile-number">01 / READ</span><span class="tile-icon">▤</span><strong>Ebooks & guides</strong><span>Ideas, insight and inspiration for your next chapter.</span><b class="tile-arrow">↗</b></a>
+        <a class="category-tile tile-lilac" href="#explore" data-category="Education"><span class="tile-number">02 / LEARN</span><span class="tile-icon">⌘</span><strong>Education & learning</strong><span>Resources that make knowledge practical and clear.</span><b class="tile-arrow">↗</b></a>
+        <a class="category-tile tile-peach" href="#explore" data-category="Business"><span class="tile-number">03 / BUILD</span><span class="tile-icon">↗</span><strong>Business & enterprise</strong><span>Tools and thinking for ideas ready to take shape.</span><b class="tile-arrow">↗</b></a>
+        <a class="category-tile tile-mint" href="#explore" data-category="Personal growth"><span class="tile-number">04 / BECOME</span><span class="tile-icon">✳</span><strong>Personal development</strong><span>Small shifts that support meaningful progress.</span><b class="tile-arrow">↗</b></a>
+      </div>
+    </section>
+    <section class="section collection" id="explore">
+      <div class="section-heading collection-heading"><div><div class="eyebrow">THE MINDORA COLLECTION</div><h2>Make room for <span>better ideas.</span></h2></div><p>Explore useful resources selected for curious, growth-minded people.</p></div>
+      <div class="collection-tools"><div class="search-box"><span>⌕</span><input id="product-search" type="search" placeholder="Search books, templates and resources…" aria-label="Search resources"></div><div class="filter-list" role="group" aria-label="Filter products"><button class="filter active" data-filter="All">All resources</button><button class="filter" data-filter="Ebooks">Ebooks</button><button class="filter" data-filter="Education">Education</button><button class="filter" data-filter="Business">Business</button><button class="filter" data-filter="Personal growth">Personal growth</button></div></div>
+      <div class="product-grid" id="product-grid"><div class="empty-state"><span class="loader"></span><p>Preparing the collection…</p></div></div>
+      <p class="catalog-note">Our catalogue is being prepared. New resources will be added regularly.</p>
+    </section>
+    <section class="feature-band" id="why-mindora"><div class="feature-orb">M.</div><div><div class="eyebrow">MORE THAN A DOWNLOAD</div><h2>Good resources.<br><span>Real-world momentum.</span></h2><p>MINDORA is being built around one simple belief: useful knowledge should be easier to discover, access and put to work. Find resources that respect your time and help you take your next step.</p><a class="button button-light" href="#explore">Find your next resource <span>→</span></a></div><div class="feature-points"><div><b>01</b><span>Practical ideas</span></div><div><b>02</b><span>Curated learning</span></div><div><b>03</b><span>Instant digital access</span></div></div></section>
+    <section class="newsletter" id="account"><div><div class="eyebrow">A LITTLE INSPIRATION, DELIVERED</div><h2>Stay curious.<br><span>Keep moving.</span></h2><p>Get thoughtful updates, new releases and useful resources in your inbox.</p></div><form id="newsletter-form" class="newsletter-form"><label for="newsletter-email">Your email address</label><div class="email-field"><input id="newsletter-email" type="email" placeholder="you@example.com" required><button type="submit" aria-label="Subscribe">→</button></div><small id="newsletter-message">No noise. Just useful things worth opening.</small></form></section>
+  </main>
+  <footer class="footer"><a class="brand brand-footer" href="/"><span class="brand-mark">M</span><span>MINDORA<span class="brand-dot">.</span></span></a><span>Ideas that move you forward.</span><span>© <span id="year"></span> MINDORA. All rights reserved.</span></footer>
+</body>
+</html>
