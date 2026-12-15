@@ -37,6 +37,10 @@ alter table public.newsletter_subscribers enable row level security;
 alter table public.admin_users enable row level security;
 drop policy if exists "Published products are visible" on public.products;
 create policy "Published products are visible" on public.products for select to anon,authenticated using (published=true);
+drop policy if exists "Admins can view their own admin record" on public.admin_users;
+create policy "Admins can view their own admin record" on public.admin_users for select to authenticated using (user_id=(select auth.uid()));
+grant select on public.admin_users to authenticated;
+
 drop policy if exists "Admins manage products" on public.products;
 create policy "Admins manage products" on public.products for all to authenticated
 using (exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())))
