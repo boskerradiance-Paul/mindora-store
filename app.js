@@ -24,13 +24,18 @@ function renderProducts(){
  const term=(searchInput?.value||"").trim().toLowerCase();
  const visible=products.filter(p=>(activeFilter==="All"||p.category===activeFilter)&&(!term||[p.title,p.description,p.category].join(" ").toLowerCase().includes(term)));
  if(!visible.length){productGrid.innerHTML='<div class="empty-state"><p>No matching resources yet. Try another search or category.</p></div>';return}
- productGrid.innerHTML=visible.map((p,index)=>'<article class="product-card"><div class="product-art" style="background:'+["#edf2ff","#f0edff","#fff0e8","#e7f5f0"][index%4]+'"><div class="product-cover" style="background:'+["#174fca","#5440a8","#a94e2e","#18775d"][index%4]+'"><span>MINDORA · '+escapeHtml(p.category.toUpperCase())+'</span><b>'+escapeHtml(p.cover||p.title)+'</b><span>IDEAS THAT MOVE YOU FORWARD</span></div></div><div class="product-info"><span class="product-category">'+escapeHtml(p.category)+'</span><h3>'+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.description||"A useful resource to support your next step.")+'</p><div class="product-bottom"><span class="product-price">'+money(Number(p.price||0),p.currency||"NGN")+'</span><button class="product-buy" data-product="'+escapeHtml(p.id)+'">View resource ↗</button></div></div></article>').join("");
+ productGrid.innerHTML=visible.map((p,index)=>'<article class="product-card"><div class="product-art" style="background:'+["#edf2ff","#f0edff","#fff0e8","#e7f5f0"][index%4]+'"><div class="product-cover" style="background:'+["#174fca","#5440a8","#a94e2e","#18775d"][index%4]+'"><span>MINDORA · '+escapeHtml(p.category.toUpperCase())+'</span><b>'+escapeHtml(p.cover||p.title)+'</b><span>IDEAS THAT MOVE YOU FORWARD</span></div></div><div class="product-info"><span class="product-category">'+escapeHtml(p.category)+'</span><h3>'+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.description||"A useful resource to support your next step.")+'</p><div class="product-bottom"><span class="product-price">'+money(Number(p.price||0),p.currency||"NGN")+'</span><button class="product-buy" data-product="'+escapeHtml(p.id)+'">Buy now ↗</button></div></div></article>').join("");
  productGrid.querySelectorAll("[data-product]").forEach(button=>button.addEventListener("click",()=>showProduct(button.dataset.product)));
 }
-function showProduct(id){
- const p=products.find(item=>String(item.id)===String(id));
- if(!p)return;
- alert(p.title+"\n\n"+(p.description||"Digital resource")+(p.download_url?"\n\nPlease sign in and complete checkout to access your purchase.":"\n\nCheckout will be enabled when the secure store backend is connected."));
+async function showProduct(id){
+ const p=products.find(item=>String(item.id)===String(id));if(!p)return;
+ const email=prompt("Enter your email address to continue to checkout for "+p.title+":");if(!email)return;
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){alert("Enter a valid email address.");return}
+ try{
+  const response=await fetch("/api/checkout",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({productId:p.id,email,currency:p.currency||"NGN"})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||"Checkout is unavailable.");
+  location.href=data.authorization_url;
+ }catch(error){alert(error.message+"\\nPlease try again later.");}
 }
 async function loadProducts(){
  if(SUPABASE_URL&&SUPABASE_ANON_KEY){
