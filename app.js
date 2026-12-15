@@ -35,13 +35,13 @@ function showProduct(id){
 async function loadProducts(){
  if(SUPABASE_URL&&SUPABASE_ANON_KEY){
   try{
-   const response=await fetch(SUPABASE_URL+"/rest/v1/products?select=id,title,category,description,price,currency,cover,featured&published=eq.true&order=created_at.desc",{headers:{apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY}});
+   const response=await fetch(SUPABASE_URL+"/rest/v1/products?select=id,title,category,description,price,currency,cover_url,featured&published=eq.true&order=created_at.desc",{headers:{apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY}});
    if(!response.ok)throw new Error("Catalog request failed");
    const rows=await response.json();
-   if(Array.isArray(rows)&&rows.length){products=rows;renderProducts();return}
+   if(Array.isArray(rows)&&rows.length){products=rows.map(p=>({...p,cover:p.cover_url||p.title}));renderProducts();return}
   }catch(error){console.warn("MINDORA catalogue is using preview content until the backend is configured.",error)}
  }
- products=demoProducts;
+ products=[];
  renderProducts();
 }
 filterButtons.forEach(button=>button.addEventListener("click",()=>{
